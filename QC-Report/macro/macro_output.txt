@@ -1,0 +1,19 @@
+=== Macro dataset: SECOM, 1567 runs, 590 sensors ===
+Failing runs: 104 (6.64%); period 19-Jul-2008 to 17-Oct-2008
+
+p chart (n=50, k=31): pbar=0.0671 UCL=0.1732 LCL=0.0000
+  samples outside limits: 4 [1 4 5 27]
+  longest run on one side of the centre line: 9
+
+Sensor 60 (|corr with failure| = 0.156): x-bar CL=11.647 UCL=27.110 LCL=-3.815 | Rbar=26.799 UCL_R=56.652
+  Phase II (subgroups 61-313): x-bar outside limits 2, R above UCL 1
+Sensor 104 (|corr with failure| = 0.151): x-bar CL=-0.006 UCL=-0.004 LCL=-0.009 | Rbar=0.004 UCL_R=0.008
+  Phase II (subgroups 61-313): x-bar outside limits 234, R above UCL 27
+
+Acceptance sampling: lots of 100 runs, plan n=20, c=1
+  lot fraction defective ranges 0.02 to 0.17 (mean 0.069)
+  exact P(accept) at the mean defect rate 0.069 = 0.5965; at 2% = 0.9401; at 10% = 0.3917
+  Monte Carlo on the real lots (20000 draws): P(accept) = 0.6340
+  Expected from the lot-by-lot exact value: 0.6371
+
+Results saved (macro_*.csv)

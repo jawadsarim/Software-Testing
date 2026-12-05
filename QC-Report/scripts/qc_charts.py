@@ -109,3 +109,55 @@ ax.semilogy(sh, [float(r["reference"]) for r in arl], "s--", color=RED, label="T
 ax.legend(frameon=False); style(ax, "x̄ chart: average run length after a mean shift (n = 6)", "Mean shift (process standard deviations)", "ARL (samples)")
 fig.tight_layout(); fig.savefig(out / "macro_arl.png"); plt.close(fig)
 print("charts done")
+
+# ===== micro dataset charts (100 Hyundai Nishat defects) =====
+areas = [("Content and pages", 45, 60), ("Forms and booking", 36, 53), ("Navigation", 9, 14), ("Performance", 3, 7), ("Site search", 4, 5), ("Security and transport", 3, 4)]
+fig, axs = plt.subplots(1, 2, figsize=(9.2, 3.9), dpi=200, sharey=True)
+for ax, idx, ttl in ((axs[0], 1, "By defect count (total 100)"), (axs[1], 2, "By severity-weighted risk (total 143)")):
+    rows_ = sorted(areas, key=lambda r: -r[idx]); vals = np.array([r[idx] for r in rows_]); cp = 100 * vals.cumsum() / vals.sum()
+    ax.bar(range(6), 100 * vals / vals.sum(), color=[BLUE, BLUE] + ["#c4c4b8"] * 4, width=.62)
+    ax.plot(range(6), cp, "-o", color="#111", ms=3.5); ax.axhline(80, color=GREY, ls=":")
+    ax.set_xticks(range(6)); ax.set_xticklabels([r[0].replace(" and ", "\nand ").replace(" ", "\n", 1) if len(r[0]) > 12 else r[0] for r in rows_], fontsize=6.5)
+    for i, v in enumerate(vals): ax.text(i - 0.36 if i == 0 else i, 100 * v / vals.sum() + 2, str(v), ha="center", fontsize=7.5)
+    ax.annotate(f"{cp[1]:.0f}%", (1, cp[1]), xytext=(1.15, cp[1] - 9), fontsize=8); style(ax, ttl, "", "Share of total (%)" if idx == 1 else "")
+    ax.set_ylim(0, 108)
+fig.tight_layout(); fig.savefig(out / "micro_pareto.png"); plt.close(fig)
+mr = list(csv.DictReader(open(root / "micro" / "micro_results.csv"))); pv = [float(r["p"]) for r in mr]
+pbar = .40; ucl = pbar + 3 * math.sqrt(pbar * (1 - pbar) / 10)
+fig, ax = plt.subplots(figsize=(7.2, 3.3), dpi=200); x = np.arange(1, 11); line(ax, x, pv); limits(ax, 10, pbar, ucl, None)
+ax.set_xticks(x); ax.set_xticklabels([f"{r['from'][4:]}–{r['to'][4:]}" for r in mr], fontsize=6.5)
+style(ax, "Share of Medium and High defects per 10 consecutive defects (p chart)", "Defects BUG-nnn in discovery order", "Fraction Medium or High"); ax.set_ylim(0, 1)
+fig.tight_layout(); fig.savefig(out / "micro_p.png"); plt.close(fig)
+print("micro charts done")
+
+# ===== macro dataset charts (SECOM) =====
+import datetime as dt, re
+md = root / "macro"
+labs = sorted(dt.datetime.strptime(re.search(r'"(.*)"', l).group(1), "%d/%m/%Y %H:%M:%S") for l in open(md / "secom_labels.data"))
+mp = np.loadtxt(md / "macro_p.csv", delimiter=","); pv_ = mp[:, 2]; kk_ = len(pv_)
+pbar_ = float(pv_.mean()); ucl_ = pbar_ + 3 * math.sqrt(pbar_ * (1 - pbar_) / 50)
+fig, ax = plt.subplots(figsize=(7.2, 3.5), dpi=200); x = np.arange(1, kk_ + 1); line(ax, x, pv_, hi=list(np.where(pv_ > ucl_)[0])); limits(ax, kk_, pbar_, ucl_, None)
+ax.set_xticks(x[::3]); ax.set_xticklabels([labs[i * 50].strftime("%d %b") for i in range(0, kk_, 3)], fontsize=7)
+style(ax, "SECOM: failing runs per 50 runs (p chart)", "Date of first run in the sample (2008)", "Fraction failing"); ax.set_ylim(0, .3)
+fig.tight_layout(); fig.savefig(out / "macro_p.png"); plt.close(fig)
+for q in (1, 2):
+    arr = np.loadtxt(md / f"macro_sensor{q}.csv", delimiter=","); xb_, R_ = arr[:, 0], arr[:, 1]
+    lim = list(csv.DictReader(open(md / f"macro_sensor{q}_limits.csv")))[0]; cl_, xu_, xl_, rb_, ru_ = (float(lim[k_]) for k_ in ("CL", "xU", "xL", "Rb", "rU"))
+    n_ = len(xb_); xs = np.arange(1, n_ + 1); fig, (a, b) = plt.subplots(2, 1, figsize=(7.2, 5.4), dpi=200, sharex=True)
+    for ax_, ser, c, u, l_, lab_ in ((a, xb_, cl_, xu_, xl_, "Subgroup mean"), (b, R_, rb_, ru_, None, "Range")):
+        ax_.plot(xs, ser, "-", color=BLUE, lw=.8); ax_.axvspan(.5, 60.5, color="#fde68a", alpha=.35)
+        ax_.hlines(c, .5, n_ + .5, color=GREEN, lw=1.3); ax_.hlines(u, .5, n_ + .5, color=RED, ls="--", lw=1.1)
+        if l_ is not None: ax_.hlines(l_, .5, n_ + .5, color=RED, ls="--", lw=1.1)
+        ax_.set_xlim(.5, n_ + 40); ax_.text(n_ + 4, u, "UCL", va="center", fontsize=7.5, color=RED); ax_.text(n_ + 4, c, "CL", va="center", fontsize=7.5, color=GREEN)
+        if l_ is not None: ax_.text(n_ + 4, l_, "LCL", va="center", fontsize=7.5, color=RED)
+        style(ax_, "", "", lab_)
+    a.set_title(f"SECOM sensor {int(float(lim['id']))}: x̄ chart (shaded = first 60 subgroups that set the limits)", fontsize=10, fontweight="bold", loc="left"); b.set_title("R chart", fontsize=10, fontweight="bold", loc="left"); b.set_xlabel("Subgroup of 5 consecutive runs")
+    fig.tight_layout(); fig.savefig(out / f"macro_sensor{q}.png"); plt.close(fig)
+lots = np.loadtxt(md / "macro_lots.csv", delimiter=",")
+paq = lambda p: sum(math.comb(20, r) * p**r * (1 - p)**(20 - r) for r in range(2))
+fig, (a, b) = plt.subplots(1, 2, figsize=(9.2, 3.5), dpi=200)
+a.bar(range(1, len(lots) + 1), 100 * lots, color=BLUE, width=.65); a.axhline(100 * lots.mean(), color=GREEN); style(a, "Failing runs in each lot of 100", "Lot (consecutive 100 runs)", "% failing")
+pp_ = np.linspace(0, .2, 200); b.plot(100 * pp_, [paq(p) for p in pp_], color=BLUE, lw=2); b.plot(100 * lots, [paq(p) for p in lots], "o", color=RED, ms=4)
+style(b, "OC curve n = 20, c = 1; dots = the 15 real lots", "Lot fraction defective (%)", "P(accept)")
+fig.tight_layout(); fig.savefig(out / "macro_lots.png"); plt.close(fig)
+print("macro charts done")

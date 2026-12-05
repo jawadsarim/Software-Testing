@@ -1,0 +1,27 @@
+=== Micro dataset: 100 defects ===
+
+Pareto by count (area, defects, cumulative %):
+  Content and pages                   45   45.0%
+  Forms and booking flows             36   81.0%
+  Navigation                           9   90.0%
+  Site search                          4   94.0%
+  Performance                          3   97.0%
+  Security headers and transport       3  100.0%
+
+Pareto by weighted risk (Critical 4, High 3, Medium 2, Low 1; total 143):
+  Content and pages                  risk  60   42.0%  (count 45, High 0)
+  Forms and booking flows            risk  53   79.0%  (count 36, High 1)
+  Navigation                         risk  14   88.8%  (count 9, High 1)
+  Performance                        risk   7   93.7%  (count 3, High 1)
+  Site search                        risk   5   97.2%  (count 4, High 0)
+  Security headers and transport     risk   4  100.0%  (count 3, High 0)
+
+Severity: High 3, Medium 37, Low 60
+
+p chart (n=10 per sample, k=10): pbar=0.400 UCL=0.8648 LCL=0.0000
+  sample p values: [0.5 0.2 0.7 0.5 0.6 0.5 0.3 0.3 0.4 0]
+  points outside limits: 0
+  longest run on one side of centre line: 4
+  Monte Carlo: P(max sample p >= 0.7 when the true rate is constant at 0.40) = 0.4334
+
+Results saved in micro_results.csv

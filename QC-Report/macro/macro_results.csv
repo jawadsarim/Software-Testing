@@ -1,0 +1,8 @@
+item,value
+runs,1567
+fails,104
+pbar,0.06710
+UCL,0.17324
+LCL,0.00000
+out_of_limits,4
+longest_run,9

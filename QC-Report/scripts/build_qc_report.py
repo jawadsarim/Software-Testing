@@ -142,13 +142,14 @@ bullets(["Build x̄, R, p and c control charts and decide whether each process i
          "Rank causes of defects with Pareto charts to find the vital few.",
          "Evaluate acceptance-sampling plans with OC curves, producer's risk, consumer's risk and AOQL.",
          "Verify every hand-calculated figure with an Octave/MATLAB script.",
-         "Run a mini simulation (one process) and a macro simulation (whole suite plus Monte Carlo experiments)."])
-H("1.2 Mini and macro simulation, as used in this report", 2)
-table(["Level", "What it simulates", "Where"], [
-    ["Mini simulation", "One process end to end: the TransCarolina teller line. Data, limits, out-of-control signal, removal of the assignable cause and recomputed limits.", "Section 4.1"],
-    ["Macro simulation", "The whole suite of Chapter 10 problems in one run, plus two Monte Carlo experiments with random numbers: how quickly an x̄ chart detects a shift, and how often random samples accept a lot.", "Sections 4.2 to 4.7 and 5"]],
-    [3.2, 10.2, 2.6], first_bold=True)
-P("Note: the whiteboard instruction used the words mini and macro simulation without a definition. The split above is my reading of it.", italic=True, size=9)
+         "Apply the tools to a micro dataset (my own 100 QA defects) and a macro dataset (1,567 semiconductor production runs), and check the theory with Monte Carlo experiments."])
+H("1.2 Micro and macro datasets", 2)
+table(["Level", "Data", "Where"], [
+    ["Micro (small data)", "The 100 defects from my QA report on the Hyundai Nishat Motors website: Pareto analysis by count and by severity-weighted risk, and a p chart.", "Section 5"],
+    ["Macro (big data)", "The SECOM semiconductor manufacturing data: 1,567 production runs with 590 sensor readings each. p chart, x̄ and R charts for two sensors, and acceptance sampling on real lots.", "Section 6"],
+    ["Textbook numericals and Monte Carlo checks", "The Chapter 10 problems from Assignment 01, solved by script, plus random-number experiments on false alarms, run length and acceptance sampling.", "Sections 4 and 7"]],
+    [4.2, 9.2, 2.6], first_bold=True)
+P("Micro means small data and macro means big data, as explained by Sir Hussain Saleem in his voice message of 6 December 2026.", italic=True, size=9)
 
 # ---------- 2 method ----------
 H("2. Method and Tools")
@@ -179,7 +180,7 @@ P("Sample size n = 6 is used for the TransCarolina problem and n = 10 for Global
 
 # ---------- 4 results ----------
 H("4. Simulation Results")
-H("4.1 Mini simulation: TransCarolina express teller (x̄ and R charts)", 2)
+H("4.1 Worked example: TransCarolina express teller (x̄ and R charts)", 2)
 P("**Case.** Six transactions are timed each business day for 20 days (n = 6, k = 20). The bank's goal is an average under 60 seconds.")
 P("**Result.** The script returns x̿ = 63.0 s and R̄ = 11.85 s, giving x̄ limits of 57.3 and 68.7 s and an R-chart UCL of 23.7 s (LCL = 0). Every Friday mean (69.7, 70.0, 70.8 and 69.8 s) lies above the UCL, so the mean is out of control. All ranges are inside the limits, but the four largest ranges (17 to 19 s) also fall on Fridays.")
 fig("5_1a.png", "TransCarolina, all 20 days. Circled points are Fridays, all above the UCL.")
@@ -226,7 +227,7 @@ table(["Plan", "P(accept) at AQL", "Producer's risk", "P(accept) at LTPD (consum
     ["n = 250, c = 1", "0.2858", "0.7142", "0.1099"], ["n = 250, c = 2", "0.5432", "0.4568", "0.2749"]], [3.6, 3.8, 3.8, 5.0], size=9.5)
 P("Raising c protects the producer but exposes the consumer; raising n at a fixed c protects the consumer but hurts the producer. Because the AQL (1%) and LTPD (1.5%) are so close, no plan of this size keeps both risks low. The buyer must accept a wider AQL–LTPD gap or pay for much larger samples.")
 
-H("4.7 Macro simulation: Monte Carlo experiments", 2)
+H("4.7 Monte Carlo experiments", 2)
 rows = list(csv.DictReader(open(root / "simulation" / "simulation_results.csv")))
 fa = [r for r in rows if r["test"] == "false_alarm"][0]
 P(f"**False alarms.** 100,000 samples of n = 6 were drawn from a process that really is in control, with σ estimated as R̄/d₂ (= {11.85/2.534:.2f} s). The share falling outside the x̄ limits was {float(fa['simulated']):.4f}, against the theoretical 0.0027 for 3-sigma limits. A chart therefore raises a false alarm about once in 370 samples.")
@@ -237,8 +238,67 @@ P("A shift of half a standard deviation takes about 26 samples to show, which is
 P("**Random-sampling check of the OC curve.** 200,000 random samples of n = 100 were drawn for each incoming defect rate and accepted when at most 1 defective was found.")
 table(["Incoming defect rate", "Simulated P(accept)", "Exact P(accept)"], [[f"{float(r['shift_or_p'])*100:.0f}%", r["simulated"], r["reference"]] for r in rows if r["test"] == "acceptance"], [4.5, 4.5, 4.5], size=10)
 
-# ---------- 5 verification ----------
-H("5. Verification: Hand Calculation against Simulation")
+# ---------- 5 micro ----------
+H("5. Micro Dataset: the 100 Defects of the QA Report")
+H("5.1 Data", 2)
+P("The micro dataset is the defect log of my QA report on the Hyundai Nishat Motors website: 100 defects, BUG-001 to BUG-100, in the order they were found. Each defect belongs to one of six site areas and has a severity (3 High, 37 Medium, 60 Low, no Critical). For the risk ranking, severity is turned into a weight: Critical 4, High 3, Medium 2, Low 1. The script qc_micro.m reads the log from micro_defects.csv.")
+H("5.2 Pareto analysis: count against severity-weighted risk", 2)
+P("**Result.** By count, content and pages (45) and forms and booking flows (36) hold 81 of the 100 defects. By weighted risk (total 143) the same two areas hold 113 points, 79%. Below the top two the order changes: performance (risk 7, three defects including one High) moves above site search (risk 5, four defects, all Low or Medium), because a single High defect weighs as much as three Low ones.")
+fig("micro_pareto.png", "Micro dataset: the same two areas lead by count and by weighted risk, but the order of the minor areas changes.", 16)
+table(["Area", "Defects", "High", "Medium", "Low", "Weighted risk"], [
+    ["Content and pages", "45", "0", "15", "30", "60"], ["Forms and booking flows", "36", "1", "15", "20", "53"],
+    ["Navigation", "9", "1", "3", "5", "14"], ["Performance", "3", "1", "2", "0", "7"],
+    ["Site search", "4", "0", "1", "3", "5"], ["Security headers and transport", "3", "0", "1", "2", "4"],
+    ["Total", "100", "3", "37", "60", "143"]], [5.6, 2, 1.7, 2, 1.7, 3], size=9)
+P("**Managerial meaning.** Fix the two vital areas first, but do not ignore the three High defects, which sit in navigation, performance and forms. A count-only ranking would hide the performance problem.")
+H("5.3 p chart: severity mix over the testing sequence", 2)
+P("**Case.** The 100 defects were cut into 10 consecutive samples of n = 10. For each sample the script counts the Medium and High defects. The centre line is p̄ = 40/100 = 0.40, so the limits are 0.40 ± 3√(0.40 × 0.60 / 10) = 0.40 ± 0.465, giving UCL = 0.8648 and LCL = 0 (a negative limit is set to 0).")
+P("**Result.** The ten sample values are 0.5, 0.2, 0.7, 0.5, 0.6, 0.5, 0.3, 0.3, 0.4 and 0.0. No point is outside the limits and the longest run on one side of the centre line is 4. The chart therefore shows a stable severity mix. The last sample (BUG-091 to BUG-100) has no Medium or High defect because those defects were all minor content and wording issues found in the final sweep.")
+fig("micro_p.png", "Micro dataset: p chart of the share of Medium and High defects per 10 defects.")
+P("**Monte Carlo check.** If the true Medium-or-High rate were a constant 0.40, 20,000 simulated logs give a highest sample value of 0.7 or more with probability 0.43. The 0.7 in the third sample is therefore ordinary variation, not a signal.")
+P("**Caution.** A defect log in discovery order is not a production line: the order reflects the testing plan, and the sample of 10 is small, so the limits are wide. The chart is shown to illustrate the tool, not to claim that the testing process was in control.", italic=True, size=9.5)
+H("5.4 Verification", 2)
+table(["Quantity", "By hand from the QA log", "Octave script", "Match"], [
+    ["Defects in top two areas", "45 + 36 = 81 (81%)", "81 (81.0%)", "Yes"],
+    ["Weighted risk by area", "60, 53, 14, 7, 5, 4 (total 143)", "60, 53, 14, 7, 5, 4 (143)", "Yes"],
+    ["Share of risk in top two", "113 / 143 = 79.0%", "79.0%", "Yes"],
+    ["p̄ and UCL", "0.400; 0.8648", "0.400; 0.8648", "Yes"],
+    ["Samples outside limits", "0", "0", "Yes"]], [4.4, 4.6, 4.2, 2.8], size=9)
+
+# ---------- 6 macro ----------
+H("6. Macro Dataset: SECOM Semiconductor Production Runs")
+H("6.1 Data", 2)
+P("SECOM is a public dataset of a semiconductor manufacturing process, donated by Michael McCann and Adrian Johnston to the UCI Machine Learning Repository in 2008. It holds 1,567 production runs. Each run has 590 sensor readings (some missing) and a time stamp, and is labelled pass (−1) or fail (+1). The runs span 19 July to 17 October 2008, and 104 of them (6.64%) failed. The sensors are anonymous, so a signal can be located in time but cannot be traced to a named machine. All runs were sorted by time before charting.")
+H("6.2 p chart: failing runs per 50 runs", 2)
+P("**Result.** The runs form 31 consecutive samples of n = 50 (the last 17 runs are left out). The centre line is p̄ = 0.0671 and the limits are 0.0671 ± 3√(0.0671 × 0.9329 / 50), so UCL = 0.1732 and LCL = 0. Four samples exceed the UCL: sample 1 (19 to 29 July, 10 failures, p = 0.20), sample 4 (7 to 12 August, 10 failures), sample 5 (13 to 18 August, 10 failures) and sample 27 (4 to 6 October, 9 failures, p = 0.18). The longest run on one side of the centre line is 9 samples, the low-failure stretch from late August to September.")
+fig("macro_p.png", "SECOM p chart: four samples (circled) are above the upper limit.")
+P("**Managerial meaning.** The process is not in statistical control. Failures were concentrated at the start of the record: the first four lots of 100 runs fail at 17%, 12%, 15% and 10%, while most later lots fail at 2% to 6%. Three of the four out-of-control samples fall between 19 July and 18 August, so something improved after mid-August. The 4 to 6 October signal is a separate event to investigate. Because the centre line includes the signal samples, the limits should be recomputed after the causes are found.")
+H("6.3 x̄ and R charts for two sensors", 2)
+P("From the sensors with fewer than 5% missing values, the two most related to failure were chosen by the absolute correlation between the reading and the fail label: sensor 60 (0.156) and sensor 104 (0.151). Both correlations are weak, so no single sensor explains the failures. Each sensor's readings were grouped into 313 subgroups of 5 consecutive runs (missing values replaced by the sensor mean). The first 60 subgroups, which are the first 300 runs up to 19 August 2008, set the limits (Phase I), and the remaining 253 subgroups are monitored against them (Phase II). The factors for n = 5 are A₂ = 0.577, D₃ = 0 and D₄ = 2.114.")
+table(["Sensor", "x̿ (CL)", "x̄ limits", "R̄", "R UCL", "Phase II: x̄ outside", "Phase II: R above UCL"], [
+    ["60", "11.647", "−3.815 to 27.110", "26.799", "56.652", "2 of 253", "1 of 253"],
+    ["104", "−0.006", "−0.009 to −0.004", "0.004", "0.008", "234 of 253", "27 of 253"]], [1.5, 1.8, 3.2, 1.8, 1.8, 3.0, 3.0], size=8.5)
+fig("macro_sensor2.png", "Sensor 104: the mean falls below the limits soon after the first 60 subgroups and stays there.", 15)
+P("**Sensor 104.** The subgroup mean falls from an average of −0.0063 in the first 300 runs to −0.0106 afterwards. 234 of the 253 monitored means are outside the limits, a sustained shift and not an isolated point, and the range signals 27 times. Something changed in the process or in the sensor after the first 300 runs (a recalibration, a different material or equipment, for example). The data cannot say which, so this is an assignable-cause search for the engineers.")
+fig("macro_sensor1.png", "Sensor 60: the mean and the range both settle to a lower level after the first 60 subgroups.", 15)
+P("**Sensor 60.** Only 2 means and 1 range break the limits, but the picture still matters: after Phase I both the mean and the variation fall to a much lower level, so the Phase I limits are now far too wide and would miss a real shift of ordinary size. Limits must be recomputed once a process changes.")
+H("6.4 Acceptance sampling on real lots", 2)
+P("The 1,567 runs were cut into 15 lots of 100 consecutive runs, and a sampling plan of n = 20, c = 1 was applied (accept the lot if at most one failure is found in the 20 runs inspected). The lot defect rates run from 2% to 17% with a mean of 6.9%. The exact probability of acceptance is 0.9401 at a 2% defect rate, 0.5965 at the 6.9% mean and 0.3917 at 10%. Five lots (1 to 4 and 14) have a defect rate of 10% or more, where the plan accepts at most 39% of the time, so it would reject most of the early lots, which is what a buyer wants.")
+fig("macro_lots.png", "SECOM lots: failing runs per lot (left) and where the 15 lots fall on the OC curve (right).", 16)
+P("**Monte Carlo check.** Drawing 20 runs at random from a randomly chosen real lot 20,000 times, the plan accepted 0.6340 of the time. The average of the exact lot-by-lot binomial probabilities is 0.6371. The small difference is expected: the simulation samples without replacement from lots of 100, and a simulation has random error of about 0.003 at this size.")
+H("6.5 Verification", 2)
+table(["Quantity", "Octave script", "Independent Python check", "Match"], [
+    ["Runs and failures", "1,567; 104", "1,567; 104", "Yes"],
+    ["p̄ and UCL (n = 50)", "0.0671; 0.1732", "0.0671; 0.1732", "Yes"],
+    ["Samples above UCL", "1, 4, 5, 27", "1, 4, 5, 27", "Yes"],
+    ["Sensor 60 limits and signals", "CL 11.647, UCL 27.110, LCL −3.815; 2 and 1", "same", "Yes"],
+    ["Sensor 104 limits and signals", "CL −0.006, UCL −0.004, LCL −0.009; 234 and 27", "same", "Yes"],
+    ["P(accept) at 2%, mean, 10%", "0.9401; 0.5965; 0.3917", "0.9401; 0.5965; 0.3917", "Yes"],
+    ["Mean lot-by-lot P(accept)", "0.6371", "0.6371", "Yes"]], [4.4, 5.2, 4.0, 1.6], size=8.5)
+P("The second tool is the Python script qc_macro_check.py in the scripts folder, written independently of the Octave script.")
+
+# ---------- 7 verification ----------
+H("7. Verification of the Textbook Numericals: Hand Calculation against Simulation")
 table(["Quantity", "By hand (Assignment 01)", "Octave script", "Match"], [
     ["5.1a x̿ and R̄", "63.0 s; 11.85 s", "63.0 s; 11.85 s", "Yes"],
     ["5.1a x̄ limits", "57.3 to 68.7", "57.3 to 68.7", "Yes"],
@@ -267,21 +327,24 @@ table(["Quantity", "By hand (Assignment 01)", "Octave script", "Match"], [
 P("All 24 checked quantities agree. Four differ only in the last printed digit because the hand calculation used rounded intermediate values (for example 0.7357 instead of 0.73575). The conclusions are unaffected.")
 
 # ---------- 6 conclusion ----------
-H("6. Conclusions")
+H("8. Conclusions")
 bullets(["**TransCarolina:** out of control every Friday; fixing the trainee-staffing cause gives a stable process at 61.2 s, still above the 60 s goal, so the process must be redesigned.",
          "**Global Bank:** within limits, but a step change between shifts needs investigation before it becomes a defect problem.",
          "**R&H Bloch and Photomatic:** in control and meeting target; Bloch shows a deadline-season pattern worth managing.",
          "**Condo punch lists:** two subcontractors cause 67.9% of problems and get supervision first.",
          "**Acceptance sampling:** with AQL and LTPD close together, no small plan keeps both risks low.",
+         "**Micro dataset (my 100 QA defects):** two areas hold 81% of defects and 79% of the severity-weighted risk; the mix of Medium and High defects is stable (no point outside the p chart limits).",
+         "**Macro dataset (SECOM):** 104 of 1,567 runs failed (6.64%); four samples of 50 runs exceed the p chart limit, three of them in July and August 2008, and one sensor shows a sustained downward shift after the first 300 runs.",
          "**Simulation:** the Octave script reproduces every hand result, and the Monte Carlo experiments confirm the theory (false-alarm rate 0.0026 against 0.0027; acceptance probabilities within 0.0003)."])
-H("7. Link to the QA Report")
-P("The QC tools also apply to the QA work I submitted. The 100 defects found on the Hyundai Nishat Motors website can be ranked in a Pareto chart by module and severity, and defect counts per page can be monitored with a c chart. QC measures what the process produces; QA changes the process so the numbers improve.")
+H("9. Link to the QA Report")
+P("Section 5 applies the QC tools to the QA work I submitted: the 100 defects found on the Hyundai Nishat Motors website are ranked in Pareto charts and monitored with a p chart. QC measures what the process produced; QA changes the process so the numbers improve. The Pareto result gives the QA team a short list: forms and booking flows, and content and pages, hold 81% of the defects.")
 
-H("8. References")
+H("10. References")
 bullets(["Levin, R. I. and Rubin, D. S. Statistics for Management, Chapter 10, Quality and Quality Control, pp. 465–515.",
          "Assignment 01, Quality Engineering and Business Statistics: Project Report and Study Guide, section 5 (hand calculations).",
          "GNU Octave documentation, https://octave.org/doc/",
-         "Project repository: https://github.com/jawadsarim/Software-Testing"])
+         "McCann, M. and Johnston, A., SECOM Data Set (data from a semiconductor manufacturing process, donated 19 November 2008), UCI Machine Learning Repository.",
+         "Project repository and QA defect log: https://github.com/jawadsarim/Software-Testing"])
 
 # ---------- appendix ----------
 pagebreak()
@@ -290,6 +353,17 @@ code((root / "simulation" / "qc_simulation.m").read_text(encoding="utf-8"))
 pagebreak()
 H("Appendix B: Script Output")
 code((root / "simulation" / "simulation_output.txt").read_text(encoding="utf-8"))
+
+pagebreak()
+H("Appendix C: Micro Dataset Script (qc_micro.m) and Output")
+code((root / "micro" / "qc_micro.m").read_text(encoding="utf-8"))
+P("Output:", bold=True, before=8)
+code((root / "micro" / "micro_output.txt").read_text(encoding="utf-8"))
+pagebreak()
+H("Appendix D: Macro Dataset Script (qc_macro.m) and Output")
+code((root / "macro" / "qc_macro.m").read_text(encoding="utf-8"))
+P("Output:", bold=True, before=8)
+code((root / "macro" / "macro_output.txt").read_text(encoding="utf-8"))
 
 out = root / "output"; out.mkdir(exist_ok=True)
 fn = out / f"{SEAT}_Syed_Sarim_Jawad_Zaidi_QC.docx"

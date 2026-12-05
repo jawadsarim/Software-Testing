@@ -2,6 +2,15 @@
 
 Every change to this repo, newest first, so the history shows how the work was built step by step. Each entry matches one commit.
 
+## 2026-12-06
+
+### 14. QC report: micro and macro datasets (as explained by Sir Hussain Saleem)
+- Micro = small data: `QC-Report/micro/qc_micro.m` analyses my own 100 QA defects (Pareto by count and by severity-weighted risk, p chart, Monte Carlo); data in `micro_defects.csv`
+- Macro = big data: `QC-Report/macro/qc_macro.m` analyses the SECOM semiconductor data (1,567 runs, 590 sensors): p chart, x̄ and R charts for two sensors, acceptance sampling on real lots; data files `secom.data`, `secom_labels.data`, `secom.names` (UCI Machine Learning Repository)
+- `QC-Report/scripts/qc_macro_check.py`: independent Python check of the macro results (all values match)
+- QC report now 31 pages: new Section 5 (micro) and Section 6 (macro), earlier sections renamed (worked example, Monte Carlo experiments), Appendix C and D with the scripts and outputs
+- README and `VIDEO-SCRIPT.md` updated
+
 ## 2026-12-05
 
 ### 13. QC report: Chapter 10 simulation, report and video script

@@ -1,0 +1,101 @@
+id,area,severity,priority
+BUG-001,Navigation,High,P1
+BUG-002,Navigation,Low,P3
+BUG-003,Content and pages,Medium,P2
+BUG-004,Navigation,Medium,P2
+BUG-005,Navigation,Medium,P2
+BUG-006,Navigation,Low,P3
+BUG-007,Content and pages,Low,P4
+BUG-008,Content and pages,Low,P4
+BUG-009,Content and pages,Medium,P2
+BUG-010,Content and pages,Low,P3
+BUG-011,Content and pages,Low,P3
+BUG-012,Content and pages,Low,P4
+BUG-013,Forms and booking flows,Medium,P2
+BUG-014,Forms and booking flows,Medium,P2
+BUG-015,Forms and booking flows,Low,P3
+BUG-016,Forms and booking flows,Low,P4
+BUG-017,Forms and booking flows,Low,P4
+BUG-018,Forms and booking flows,Low,P3
+BUG-019,Forms and booking flows,Low,P3
+BUG-020,Forms and booking flows,Low,P3
+BUG-021,Forms and booking flows,Medium,P2
+BUG-022,Forms and booking flows,Medium,P2
+BUG-023,Forms and booking flows,Medium,P2
+BUG-024,Forms and booking flows,Medium,P2
+BUG-025,Forms and booking flows,Low,P3
+BUG-026,Forms and booking flows,Medium,P2
+BUG-027,Forms and booking flows,Medium,P2
+BUG-028,Forms and booking flows,Medium,P2
+BUG-029,Forms and booking flows,Low,P3
+BUG-030,Forms and booking flows,Low,P3
+BUG-031,Forms and booking flows,Low,P4
+BUG-032,Forms and booking flows,Medium,P2
+BUG-033,Navigation,Low,P3
+BUG-034,Content and pages,Low,P3
+BUG-035,Content and pages,Low,P3
+BUG-036,Content and pages,Low,P4
+BUG-037,Content and pages,Medium,P2
+BUG-038,Content and pages,Medium,P2
+BUG-039,Content and pages,Medium,P2
+BUG-040,Content and pages,Medium,P2
+BUG-041,Security headers and transport,Medium,P2
+BUG-042,Security headers and transport,Low,P3
+BUG-043,Security headers and transport,Low,P3
+BUG-044,Performance,High,P1
+BUG-045,Performance,Medium,P2
+BUG-046,Performance,Medium,P2
+BUG-047,Content and pages,Medium,P2
+BUG-048,Content and pages,Low,P3
+BUG-049,Content and pages,Medium,P2
+BUG-050,Content and pages,Low,P3
+BUG-051,Forms and booking flows,Low,P3
+BUG-052,Forms and booking flows,Low,P4
+BUG-053,Forms and booking flows,Low,P4
+BUG-054,Forms and booking flows,Medium,P2
+BUG-055,Navigation,Low,P3
+BUG-056,Content and pages,Low,P3
+BUG-057,Content and pages,Medium,P2
+BUG-058,Forms and booking flows,Medium,P2
+BUG-059,Forms and booking flows,High,P1
+BUG-060,Forms and booking flows,Medium,P2
+BUG-061,Forms and booking flows,Low,P4
+BUG-062,Navigation,Medium,P2
+BUG-063,Navigation,Low,P3
+BUG-064,Site search,Medium,P2
+BUG-065,Site search,Low,P4
+BUG-066,Site search,Low,P4
+BUG-067,Site search,Low,P3
+BUG-068,Forms and booking flows,Medium,P2
+BUG-069,Forms and booking flows,Low,P3
+BUG-070,Forms and booking flows,Low,P4
+BUG-071,Content and pages,Low,P4
+BUG-072,Content and pages,Low,P3
+BUG-073,Content and pages,Medium,P2
+BUG-074,Content and pages,Low,P4
+BUG-075,Content and pages,Low,P4
+BUG-076,Content and pages,Low,P3
+BUG-077,Content and pages,Low,P3
+BUG-078,Forms and booking flows,Low,P4
+BUG-079,Content and pages,Medium,P2
+BUG-080,Content and pages,Medium,P2
+BUG-081,Content and pages,Medium,P2
+BUG-082,Content and pages,Low,P4
+BUG-083,Content and pages,Low,P4
+BUG-084,Content and pages,Low,P4
+BUG-085,Content and pages,Medium,P2
+BUG-086,Forms and booking flows,Low,P3
+BUG-087,Forms and booking flows,Medium,P2
+BUG-088,Forms and booking flows,Low,P3
+BUG-089,Forms and booking flows,Low,P3
+BUG-090,Content and pages,Medium,P2
+BUG-091,Content and pages,Low,P4
+BUG-092,Content and pages,Low,P4
+BUG-093,Content and pages,Low,P3
+BUG-094,Content and pages,Low,P3
+BUG-095,Content and pages,Low,P4
+BUG-096,Content and pages,Low,P4
+BUG-097,Content and pages,Low,P4
+BUG-098,Content and pages,Low,P4
+BUG-099,Content and pages,Low,P4
+BUG-100,Content and pages,Low,P3
