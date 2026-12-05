@@ -2,6 +2,14 @@
 
 Every change to this repo, newest first, so the history shows how the work was built step by step. Each entry matches one commit.
 
+## 2026-12-05
+
+### 13. QC report: Chapter 10 simulation, report and video script
+- `QC-Report/simulation/qc_simulation.m` (MATLAB and Octave): x̄, R, p and c charts, Pareto, OC curve, AOQ, plan comparison, plus Monte Carlo experiments (false-alarm rate, average run length, random-sample acceptance)
+- All 24 hand-calculated figures from Assignment 01 section 5 reproduced; four differ only in the last digit because of rounding
+- Generated `B22110106080_Syed_Sarim_Jawad_Zaidi_QC` (.docx + .pdf, 20 pages): title page, acknowledgement, table of contents, header and footer, workflow diagram, 11 charts, verification table, script appendix
+- `QC-Report/VIDEO-SCRIPT.md`: step-by-step plan for recording the simulation video
+
 ## 2026-11-09
 
 ### 12. QA report: 100 bugs

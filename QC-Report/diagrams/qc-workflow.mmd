@@ -1,0 +1,14 @@
+flowchart TD
+  A[Collect process data<br/>Chapter 10 problems] --> B[Hand calculation<br/>Assignment 01, section 5]
+  A --> C[Octave / MATLAB script<br/>qc_simulation.m]
+  C --> D[Control charts<br/>x-bar, R, p, c]
+  C --> E[Pareto and OC curve]
+  C --> F[Monte Carlo macro simulation<br/>ARL and acceptance sampling]
+  B --> G{Hand result equals<br/>simulated result?}
+  D --> G
+  E --> G
+  F --> G
+  G -- yes --> H[Verified result]
+  G -- no --> I[Find rounding or data error]
+  I --> B
+  H --> J[Interpret and report<br/>assignable causes, decisions]

@@ -1,14 +1,19 @@
 # QC Report
 
-Quality control part of the QA/QC assignment (Part 4 of the exam paper).
+Quality control part of the course (Levin and Rubin, Chapter 10): control charts, Pareto analysis, acceptance sampling, verified by simulation.
 
-## Known requirements
-- Submit as both `.docx` and `.pdf`, named `<seat number>_<Name>_QC`.
-- Include a **short video of the mini and macro simulation**.
-- Same report standards as the QA report: teacher acknowledgement, table of contents, header and footer, graphs, workflow diagrams.
+## Files
+| Path | What it is |
+|---|---|
+| `output/B22110106080_Syed_Sarim_Jawad_Zaidi_QC.docx` / `.pdf` | The report (20 pages) |
+| `simulation/qc_simulation.m` | MATLAB / Octave script. Type `qc_simulation` to run everything |
+| `simulation/simulation_output.txt` | What the script prints |
+| `simulation/simulation_results.csv` | Monte Carlo results used in the report |
+| `simulation/figures/` | Charts drawn by the script |
+| `scripts/` | `qc_charts.py` (report charts) and `build_qc_report.py` (Word file) |
+| `diagrams/qc-workflow.mmd` | Workflow diagram source |
+| `VIDEO-SCRIPT.md` | Plan for recording the mini and macro simulation video |
 
 ## To add
-- [ ] QC assignment brief / instructions from the instructor
-- [ ] Mini simulation + macro simulation work
-- [ ] Simulation video (`video/`)
-- [ ] Final report (`output/`)
+- [ ] Simulation video in `video/` (record with the script in `VIDEO-SCRIPT.md`)
+- [ ] Mini project / big data part (scope to be confirmed with the instructor)

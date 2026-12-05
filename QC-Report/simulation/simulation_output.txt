@@ -1,0 +1,30 @@
+=== CSSE 604 QC simulation: Chapter 10 numericals ===
+5.1a TransCarolina (n=6,k=20): CL=63.0 UCL=68.7 LCL=57.3 | Rbar=11.85 UCL_R=23.7
+     Friday means: [69.7 70 70.8 69.8] -> above UCL: 4 of 4
+     Fridays removed (k=16): CL=61.2 UCL=66.2 LCL=56.3 | Rbar=10.3 UCL_R=20.7 | all in control: 1
+5.1b Global Bank (n=10,k=16): CL=50.00 UCL=52.08 LCL=47.92 | Rbar=6.75 UCL_R=11.99 LCL_R=1.51
+     Shift 1 mean=49.16, shift 2 mean=50.84 (jump between shifts)
+5.2a R&H Bloch: pbar=0.0225 z=0.80 (crit 1.645) -> do not reject H0: 1 | UCL=0.0576 LCL=0 | all below UCL: 1
+5.2b Photomatic p chart: pbar=0.0010 UCL=0.00312 max run=0.0020 -> in control: 1
+5.3  Photomatic c chart: cbar=2.0 UCL=6.24 LCL=0 -> in control: 1
+5.4a Pareto (N=825): Wallboard 36.7%, Electrical 31.2%, cumulative top two = 67.9%
+5.5a n=100,c=1: producer risk=0.2642 (AQL 1%), consumer risk=0.4033 (LTPD 2%)
+     c=0: consumer risk=0.1326, producer risk=0.6340
+5.5b N=2500, AQL 1%, LTPD 1.5%:
+     n=200 c=1: producer risk=0.5954  consumer risk=0.1969
+     n=200 c=2: producer risk=0.3233  consumer risk=0.4215
+     n=250 c=1: producer risk=0.7142  consumer risk=0.1099
+     n=250 c=2: producer risk=0.4568  consumer risk=0.2749
+5.5c OC points n=100,c=1: 1.0000 0.9102 0.7358 0.5566 0.4033 0.1946 0.0872 0.0371 0.0152 0.0023 0.0003
+     AOQL=0.0075 (0.75%) at p=0.016
+Monte Carlo: in-control process, false-alarm rate per sample = 0.0026 (theory 0.0027)
+ARL, shift = 0.0 sigma: simulated 362.3, theory 370.4 samples
+ARL, shift = 0.5 sigma: simulated 26.5, theory 26.4 samples
+ARL, shift = 1.0 sigma: simulated 3.4, theory 3.4 samples
+ARL, shift = 1.5 sigma: simulated 1.3, theory 1.3 samples
+ARL, shift = 2.0 sigma: simulated 1.0, theory 1.0 samples
+Monte Carlo acceptance, n=100, c=1 (200000 lots each):
+  p = 0.01: simulated P(accept) = 0.7361, exact = 0.7358
+  p = 0.02: simulated P(accept) = 0.4030, exact = 0.4033
+  p = 0.05: simulated P(accept) = 0.0370, exact = 0.0371
+All figures saved in ./figures; results in simulation_results.csv

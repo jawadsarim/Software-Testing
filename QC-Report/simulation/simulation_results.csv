@@ -1,0 +1,10 @@
+test,shift_or_p,simulated,reference
+false_alarm,0,0.00255,0.0027
+ARL,0.0,362.28,370.40
+ARL,0.5,26.46,26.36
+ARL,1.0,3.43,3.44
+ARL,1.5,1.32,1.33
+ARL,2.0,1.03,1.03
+acceptance,0.01,0.7361,0.7358
+acceptance,0.02,0.4030,0.4033
+acceptance,0.05,0.0370,0.0371
