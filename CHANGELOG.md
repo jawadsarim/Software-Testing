@@ -4,6 +4,9 @@ Every change to this repo, newest first, so the history shows how the work was b
 
 ## 2026-12-06
 
+### 15. Final portfolio
+- `Portfolio/`: one 290-page PDF with title page, table of contents, Quality Control part (numericals, QC report, micro and macro guide) and the QA report; `build_portfolio.py` rebuilds it
+
 ### 14. QC report: micro and macro datasets (as explained by Sir Hussain Saleem)
 - Micro = small data: `QC-Report/micro/qc_micro.m` analyses my own 100 QA defects (Pareto by count and by severity-weighted risk, p chart, Monte Carlo); data in `micro_defects.csv`
 - Macro = big data: `QC-Report/macro/qc_macro.m` analyses the SECOM semiconductor data (1,567 runs, 590 sensors): p chart, x̄ and R charts for two sensors, acceptance sampling on real lots; data files `secom.data`, `secom_labels.data`, `secom.names` (UCI Machine Learning Repository)
