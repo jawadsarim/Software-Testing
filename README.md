@@ -6,7 +6,6 @@ All the work done in the course **CSSE 604 Software Testing** (Morning Program 2
 | [`QA-Report/`](QA-Report/) | Quality assurance bug report — Word + PDF in `output/`, generated from `report-data.json` |
 | [`QC-Report/`](QC-Report/) | Quality control report and mini/macro simulation video |
 | [`Assignments/`](Assignments/) | Course assignments |
-| [`CHANGELOG.md`](CHANGELOG.md) | Every change, step by step |
 
 ## QA report — how to update
 1. Fill in `QA-Report/report-data.json` (student details, application, environments, features, tools, links) and add one entry per bug to `bugs`.
