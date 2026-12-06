@@ -3,7 +3,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 from pypdf import PdfReader, PdfWriter
 import io
-D='/home/claude/out/form/'
+D='./'
 QA=D+'B22110106080_Syed_Sarim_Jawad_Zaidi_QA.pdf'; QC=D+'B22110106080_Syed_Sarim_Jawad_Zaidi_QC.pdf'
 QM=D+'QM_Assignment01_Quality_Engineering_Business_Statistics.pdf'
 n={k:len(PdfReader(v).pages) for k,v in (('qa',QA),('qc',QC),('qm',QM))}
@@ -85,4 +85,4 @@ for pg in PdfReader(QA).pages: w.add_page(pg)
 assert len(w.pages)==total,(len(w.pages),total)
 w.add_metadata({'/Title':'CSSE 604 Final Portfolio - Syed Sarim Jawad Zaidi','/Author':'Syed Sarim Jawad Zaidi'})
 w.compress_identical_objects()
-w.write('/home/claude/out/B22110106080_Syed_Sarim_Jawad_Zaidi_Portfolio.pdf'); print(total,p,qc0)
+w.write('./B22110106080_Syed_Sarim_Jawad_Zaidi_Portfolio.pdf'); print(total,p,qc0)
