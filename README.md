@@ -1,18 +1,20 @@
-# Software-Testing
-All the work done in the course **CSSE 604 Software Testing** (Morning Program 2026).
+# Humsafar Ecosystem
 
-| Folder | Contents |
-|---|---|
-| [`QA-Report/`](QA-Report/) | Quality assurance bug report — Word + PDF in `output/`, generated from `report-data.json` |
-| [`QC-Report/`](QC-Report/) | Quality control report and mini/macro simulation video |
-| [`Assignments/`](Assignments/) | Course assignments |
+The complete Humsafar system in one place: the backend, the Guardian and Dependent apps, the wearable band firmware and the project documents.
 
-## QA report — how to update
-1. Fill in `QA-Report/report-data.json` (student details, application, environments, features, tools, links) and add one entry per bug to `bugs`.
-2. Put screenshots in `QA-Report/screenshots/` and list their file names in the bug's `screenshots` field.
-3. Mark the techniques you used in `QA-Report/techniques.json` (`"applied": true`).
-4. Run `./QA-Report/build.sh` → `QA-Report/output/<seat>_<name>_QA.docx` and `.pdf`.
+Humsafar is a remote care and monitoring system for elderly, chronically ill and disabled people. A Guardian watches over a Dependent through a phone app and a wearable band, with emergency alarms, location, medicine reminders, calls and records. This is a final year project (BSSE), supervised by S.M. Khalid Jamal.
 
-Anything still marked `[PLACEHOLDER: ...]` is highlighted yellow in the Word file.
+**Team:** Muhammad Abdullah Ghafoor (backend, band), Muhammad Talha Khan (Flutter apps), Syed Sarim Jawad Zaidi (design, QA, documentation).
 
-Earlier versions of the report are kept in [`QA-Report/versions/`](QA-Report/versions/), one PDF per milestone.
+## What is in here
+
+- `backend/` : FastAPI service, PostgreSQL, hosted on Render.
+- `frontend/` : the Flutter apps (Android). The app is built in Talha's private repository (`humsafar-talha-frontend`) and is copied in from there.
+- `firmware/` : the ESP32 band, which sends heart rate, SpO2, temperature and steps over Bluetooth.
+- `docs/` : requirements and design documents, QA reports, designs and diagrams.
+
+## Status
+
+This repository was set up in advance and holds the structure only. The working project is in the team repository `mabdullahghafoor/humsafar`, and the Flutter app is built in Talha's private repository. Work is moved here in one step when the project is ready to be combined.
+
+All work is pushed straight to `main`.
